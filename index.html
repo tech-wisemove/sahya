@@ -212,92 +212,168 @@
       </div>
     </section>
 
-    <!-- ROOMS -->
-    <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
-      <div class="container">
-        <div class="row align-items-end mb-5">
-          <div class="col-lg-7">
-            <p class="eyebrow reveal">06 / Accommodation</p>
-            <h2 id="rooms-title" class="display-heading reveal">Rooms that hold<br>the light.</h2>
-            <p class="body-copy reveal">Each key is named for what it faces, and the light it holds.</p>
-          </div>
-        </div>
-        <div class="rooms-grid">
-          <article class="room room--tall reveal">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Amber Summit villa"><span>images/rooms/amber-summit.jpg</span></div>
-            <div class="room__meta">
-              <h3>Amber Summit</h3>
-              <p>Villa · East · Pandimotta peak &amp; sunrise</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal reveal--delay-1">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Blush Meadow suite"><span>images/rooms/blush-meadow.jpg</span></div>
-            <div class="room__meta">
-              <h3>Blush Meadow</h3>
-              <p>Suite A · East · open grasslands</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal reveal--delay-2">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Forest Hollow suite"><span>images/rooms/forest-hollow.jpg</span></div>
-            <div class="room__meta">
-              <h3>Forest Hollow</h3>
-              <p>Suite B · West · pine forest</p><a class="text-link" href="pages/rooms.html">Explore <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Mist Slate deluxe room"><span>images/rooms/mist-slate.jpg</span></div>
-            <div class="room__meta">
-              <h3>Mist Slate</h3>
-              <p>Deluxe A · North · misty valley</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room room--wide reveal reveal--delay-1">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Sage Garden deluxe room"><span>images/rooms/sage-garden.jpg</span></div>
-            <div class="room__meta">
-              <h3>Sage Garden</h3>
-              <p>Deluxe B · East · tea gardens</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal reveal--delay-2">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Terracotta Ridge deluxe room"><span>images/rooms/terracotta-ridge.jpg</span>
-            </div>
-            <div class="room__meta">
-              <h3>Terracotta Ridge</h3>
-              <p>Deluxe C · West · sunset hills</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Ivory Field family room"><span>images/rooms/ivory-field.jpg</span></div>
-            <div class="room__meta">
-              <h3>Ivory Field</h3>
-              <p>Family A · South · open meadow</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
-          <article class="room reveal reveal--delay-1">
-            <div class="room__image media-placeholder media-placeholder--room" role="img"
-              aria-label="Placeholder for Indigo Lake family room"><span>images/rooms/indigo-lake.jpg</span></div>
-            <div class="room__meta">
-              <h3>Indigo Lake</h3>
-              <p>Family B · North · Vagamon Lake</p><a class="text-link" href="pages/rooms.html">Explore
-                <span>→</span></a>
-            </div>
-          </article>
+    
+<!-- ROOMS -->
+<section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+  <div class="container">
+
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7">
+        <p class="eyebrow reveal">06 / Accommodation</p>
+        <h2 id="rooms-title" class="display-heading reveal">
+          Rooms that hold<br>the light.
+        </h2>
+        <p class="body-copy reveal">
+          Each key is named for what it faces, and the light it holds.
+        </p>
+      </div>
+    </div>
+
+    <!-- STANDARD: 3 ROOM IMAGE CARDS -->
+    <div class="home-room-category reveal" id="home-standard">
+      <div class="home-room-category__heading">
+        <div>
+          <p class="eyebrow">Standard · 3 Rooms</p>
+          <h3>Amber Summit</h3>
+          <p>
+            A charming space to rest, recharge and enjoy the calm of the mountains.
+          </p>
         </div>
       </div>
-    </section>
+
+      <div class="rooms-grid">
+
+        <a class="room home-room-card room--tall"
+           href="pages/rooms.html#standard"
+           aria-label="View Standard Room 01">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/amber-summit.jpg"
+                 alt="Amber Summit — Standard Room 01"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Standard Room 01</h3>
+          </div>
+        </a>
+
+        <a class="room home-room-card"
+           href="pages/rooms.html#standard"
+           aria-label="View Standard Room 02">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/blush-meadow.jpg"
+                 alt="Amber Summit — Standard Room 02"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Standard Room 02</h3>
+          </div>
+        </a>
+
+        <a class="room home-room-card"
+           href="pages/rooms.html#standard"
+           aria-label="View Standard Room 03">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/forest-hollow.jpg"
+                 alt="Amber Summit — Standard Room 03"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Standard Room 03</h3>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- DELUXE: 2 ROOM IMAGE CARDS -->
+    <div class="home-room-category reveal" id="home-deluxe">
+      <div class="home-room-category__heading">
+        <div>
+          <p class="eyebrow">Deluxe · 2 Rooms</p>
+          <h3>Blush Meadow</h3>
+          <p>
+            A graceful blend of extra comfort and the warmth of a relaxing retreat.
+          </p>
+        </div>
+      </div>
+
+      <div class="rooms-grid">
+
+        <a class="room home-room-card room--tall"
+           href="pages/rooms.html#deluxe"
+           aria-label="View Deluxe Room 01">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/mist-slate.jpg"
+                 alt="Blush Meadow — Deluxe Room 01"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Deluxe Room 01</h3>
+          </div>
+        </a>
+
+        <a class="room home-room-card"
+           href="pages/rooms.html#deluxe"
+           aria-label="View Deluxe Room 02">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/sage-garden.jpg"
+                 alt="Blush Meadow — Deluxe Room 02"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Deluxe Room 02</h3>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- SUITE: 2 ROOM IMAGE CARDS -->
+    <div class="home-room-category reveal" id="home-suite">
+      <div class="home-room-category__heading">
+        <div>
+          <p class="eyebrow">Suite · 2 Rooms</p>
+          <h3>Forest Hollow</h3>
+          <p>
+            An intimate escape crafted for unhurried moments and deeper relaxation.
+          </p>
+        </div>
+      </div>
+
+      <div class="rooms-grid">
+
+        <a class="room home-room-card room--tall"
+           href="pages/rooms.html#suite"
+           aria-label="View Suite Room 01">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/terracotta-ridge.jpg"
+                 alt="Forest Hollow — Suite Room 01"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Suite Room 01</h3>
+          </div>
+        </a>
+
+        <a class="room home-room-card"
+           href="pages/rooms.html#suite"
+           aria-label="View Suite Room 02">
+          <div class="room__image media-placeholder media-placeholder--room">
+            <img src="images/rooms/ivory-field.jpg"
+                 alt="Forest Hollow — Suite Room 02"
+                 loading="lazy">
+          </div>
+          <div class="room__meta">
+            <h3>Suite Room 02</h3>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
     <!-- PROGRAMMING / EXPERIENCES -->
     <section class="section section--charcoal experiences" aria-labelledby="experiences-title">
@@ -359,18 +435,18 @@
         </div>
         <div class="gallery-grid">
           <button class="gallery-item gallery-item--a media-placeholder reveal" data-lightbox="images/gallery/01.jpg"
-            aria-label="Open gallery image 1"><span>images/gallery/01.jpg</span></button>
+            aria-label="Open gallery image 1"><img src="images/gallery/01.jpeg" alt="01"></button>
           <button class="gallery-item gallery-item--b media-placeholder reveal reveal--delay-1"
             data-lightbox="images/gallery/02.jpg"
-            aria-label="Open gallery image 2"><span>images/gallery/02.jpg</span></button>
+            aria-label="Open gallery image 2"><img src="images/gallery/02.jpeg" alt="02"></button>
           <button class="gallery-item gallery-item--c media-placeholder reveal reveal--delay-2"
             data-lightbox="images/gallery/03.jpg"
-            aria-label="Open gallery image 3"><span>images/gallery/03.jpg</span></button>
+            aria-label="Open gallery image 3"><img src="images/gallery/05.jpeg" alt="05"></button>
           <button class="gallery-item gallery-item--d media-placeholder reveal" data-lightbox="images/gallery/04.jpg"
-            aria-label="Open gallery image 4"><span>images/gallery/04.jpg</span></button>
+            aria-label="Open gallery image 4"><img src="images/gallery/04.jpeg" alt="04"></button>
           <button class="gallery-item gallery-item--e media-placeholder reveal reveal--delay-1"
             data-lightbox="images/gallery/05.jpg"
-            aria-label="Open gallery image 5"><span>images/gallery/05.jpg</span></button>
+            aria-label="Open gallery image 5"><img src="images/gallery/03.jpeg" alt="03"></button>
         </div>
       </div>
     </section>
