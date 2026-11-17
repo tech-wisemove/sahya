@@ -363,7 +363,6 @@ button:focus-visible {
 }
 
 .media-placeholder--dark {
-  min-height: 520px;
   background-image: linear-gradient(135deg, #64675e, #30322e 55%, #8d8068);
 }
 
@@ -569,9 +568,7 @@ button:focus-visible {
   max-width: 390px;
 }
 
-.day{
-  height: 520px;
-}
+
 
 .gallery-grid {
   display: grid;
@@ -633,6 +630,50 @@ button:focus-visible {
 .gallery-item:hover {
   filter: saturate(.9);
 }
+
+
+
+/* ---------- GALLERY: images fill their grid cells ---------- */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  align-self: stretch;
+}
+
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ---------- STORY IMAGE: fill its container ---------- */
+.story-image {
+  position: relative;
+  min-height: 680px;
+}
+
+.story-image img.day {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 991.98px) {
+  .story-image { min-height: 480px; }
+}
+@media (max-width: 575.98px) {
+  .story-image { min-height: 60svh; }
+}
+
+
+
 
 .location-visual {
   min-height: 520px;
@@ -1028,9 +1069,7 @@ button:focus-visible {
     font-size: 1.4rem;
   }
 
-  .day {
-    height: 430px;
-  }
+
 
 }
 
@@ -1160,9 +1199,7 @@ button:focus-visible {
     min-height: 480px;
   }
 
-  .day {
-    height: 430px;
-  }
+
 
   /* Gallery */
 
@@ -1521,9 +1558,7 @@ button:focus-visible {
     font-size: .9rem;
   }
 
-  .day {
-    height: 350px;
-  }
+
 
   /* Gallery */
 
