@@ -17,6 +17,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/logo/favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reviews.css">
 </head>
 
 <body>
@@ -37,6 +38,7 @@
             <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
             <li class="nav-item"><a class="nav-link" href="#experience">Day</a></li>
             <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
           <!-- <a class="button button--light" href="#enquire">Enquire <span aria-hidden="true">→</span></a> -->
@@ -435,6 +437,89 @@
       </div>
     </section>
 
+    <!-- GUEST REVIEWS -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 offset-lg-1">
+            <h2 id="reviews-title" class="display-heading reveal">Guest Experiences</h2>
+            <p class="lead-copy reveal reveal--delay-1">Every stay has a story. Share yours with us.</p>
+          </div>
+        </div>
+
+        <div class="row gx-lg-5 gy-5">
+          <div class="col-lg-5 offset-lg-1">
+            <div class="review-summary reveal" id="review-summary" aria-live="polite">
+              <div class="review-summary__rating">
+                <span class="review-summary__average" id="review-average">—</span>
+                <div class="review-summary__stars" id="review-summary-stars" aria-hidden="true"></div>
+              </div>
+              <p class="review-summary__count" id="review-count">Loading reviews…</p>
+            </div>
+
+            <form class="review-form reveal reveal--delay-1" id="review-form" novalidate>
+              <div class="review-form__field">
+                <label class="review-form__label" for="review-name">Guest Name</label>
+                <input class="review-form__input" type="text" id="review-name" name="name" autocomplete="name"
+                  maxlength="50" required>
+              </div>
+
+              <div class="review-form__field">
+                <span class="review-form__label" id="rating-label">Star Rating</span>
+                <div class="star-rating" id="star-rating" role="radiogroup" aria-labelledby="rating-label">
+                  <button type="button" class="star-rating__btn" data-value="1" role="radio" aria-checked="false"
+                    aria-label="1 star">★</button>
+                  <button type="button" class="star-rating__btn" data-value="2" role="radio" aria-checked="false"
+                    aria-label="2 stars">★</button>
+                  <button type="button" class="star-rating__btn" data-value="3" role="radio" aria-checked="false"
+                    aria-label="3 stars">★</button>
+                  <button type="button" class="star-rating__btn" data-value="4" role="radio" aria-checked="false"
+                    aria-label="4 stars">★</button>
+                  <button type="button" class="star-rating__btn" data-value="5" role="radio" aria-checked="false"
+                    aria-label="5 stars">★</button>
+                </div>
+                <input type="hidden" id="review-rating" name="rating" value="" required>
+              </div>
+
+              <div class="review-form__field">
+                <label class="review-form__label" for="review-comment">Write Your Experience</label>
+                <textarea class="review-form__textarea" id="review-comment" name="comment" rows="5" maxlength="500"
+                  required></textarea>
+              </div>
+
+              <button class="button review-form__submit" type="submit" id="review-submit">
+                Submit Review <span aria-hidden="true">→</span>
+              </button>
+              <p class="review-form__status" id="review-status" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <div class="review-thankyou" id="review-thankyou" hidden role="status" aria-live="polite" tabindex="-1">
+              <div class="review-thankyou__icon" aria-hidden="true">
+                <svg class="review-thankyou__check" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="review-thankyou__circle" cx="26" cy="26" r="24" />
+                  <path class="review-thankyou__tick" d="M15 26.5l7.2 7.2L37 18.5" />
+                </svg>
+              </div>
+              <h3 class="review-thankyou__heading">Thank You for Sharing Your Experience!</h3>
+              <p class="review-thankyou__message">
+                Your feedback means a lot to us. We're delighted you chose Sahya and took the time to share your experience.
+              </p>
+              <button type="button" class="button review-thankyou__again" id="review-write-another">
+                Write Another Review
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="reviews-list-wrap reveal reveal--delay-2">
+              <h3 class="reviews-list__heading">What guests are saying</h3>
+              <div class="reviews-list" id="reviews-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LOCATION -->
     <section class="section section--cream location" id="contact" aria-labelledby="location-title">
       <div class="container">
@@ -500,6 +585,7 @@
     <p class="eyebrow eyebrow--light">Visit</p>
     <ul class="footer-links">
         <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
         <li><a href="index.html#contact">Vagamon</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
     </ul>
@@ -522,6 +608,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/reviews.js"></script>
 </body>
 
 </html>
