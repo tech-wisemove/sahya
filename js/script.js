@@ -34,7 +34,6 @@
   const closeLightbox = () => {
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('menu-open');
   };
   document.querySelectorAll('[data-lightbox]').forEach(item => {
     item.addEventListener('click', () => {

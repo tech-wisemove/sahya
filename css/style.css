@@ -30,10 +30,6 @@ body {
   overflow-x: clip;
 }
 
-body.menu-open {
-  overflow: hidden;
-}
-
 ::selection {
   background: var(--moss);
   color: var(--off-white);
@@ -454,10 +450,6 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.media-placeholder--place {
-  background-image: linear-gradient(135deg, #75816f, #51584f 52%, #99947f);
-}
-
 .media-placeholder--story {
   min-height: 0;
   background-image: linear-gradient(135deg, #9a9a82, #5c6b5b 55%, #353731);
@@ -522,13 +514,6 @@ button:focus-visible {
   max-width: 330px;
   margin: 0;
   font-size: .9rem;
-}
-
-.divider {
-  width: 70px;
-  height: 1px;
-  background: var(--brass);
-  margin: 1.75rem 0;
 }
 
 .story blockquote {
@@ -628,12 +613,20 @@ button:focus-visible {
   grid-column: span 5;
 }
 
-.room--wide {
-  grid-column: span 5;
+.room__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9e7df;
 }
 
-.room__image {
+.room__image img {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
 }
 
 .room__meta {
@@ -651,23 +644,6 @@ button:focus-visible {
   margin: 0 0 .8rem;
   font-size: .78rem;
   color: rgba(62, 59, 54, .64);
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  font-size: .64rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-
-.text-link span {
-  transition: transform .3s var(--ease);
-}
-
-.text-link:hover span {
-  transform: translateX(5px);
 }
 
 .experience-item {
@@ -1219,8 +1195,7 @@ button:focus-visible {
     gap: 2rem 1rem;
   }
 
-  .room--tall,
-  .room--wide {
+  .room--tall {
     grid-column: span 5;
   }
 
@@ -1413,8 +1388,7 @@ button:focus-visible {
   }
 
   .room,
-  .room--tall,
-  .room--wide {
+  .room--tall {
     grid-column: auto;
     min-width: 0;
   }
@@ -1859,8 +1833,7 @@ button:focus-visible {
   }
 
   .room,
-  .room--tall,
-  .room--wide {
+  .room--tall {
     grid-column: auto;
     width: 100%;
   }
@@ -2282,176 +2255,11 @@ body {
     transform: none;
   }
 
+  .room__image img {
+    transition: none;
+  }
+
 }
-
-
-/* ==========================================
-   SAHYA ROOM CATEGORIES
-   INDIVIDUAL ROOM GALLERIES
-========================================== */
-
-.rooms-grid--categories {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(1.5rem, 3vw, 2.75rem);
-}
-
-.room--category {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    height: 100%;
-}
-
-.room__gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-    overflow: hidden;
-}
-
-.room__image {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #e9e7df;
-}
-
-.room__gallery--3 .room__image:first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
-}
-
-.room__image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s var(--ease);
-}
-
-.room--category:hover .room__image img {
-    transform: scale(1.04);
-}
-
-.room--category .room__meta {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 1.45rem 0 0;
-    margin-top: 1.25rem;
-    border-top: 1px solid var(--line);
-}
-
-.room__type {
-    margin: 0 0 0.45rem;
-    color: var(--moss);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    line-height: 1.4;
-    text-transform: uppercase;
-}
-
-.room--category .room__meta h2,
-.room--category .room__meta h3 {
-    margin: 0 0 0.35rem;
-    color: var(--charcoal);
-    font-family: var(--serif);
-    font-size: clamp(1.65rem, 2.3vw, 2.35rem);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-}
-
-.room__count {
-    margin: 0.5rem 0 0.9rem;
-    color: rgba(62, 59, 54, 0.58);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.room__description {
-    max-width: 36ch;
-    margin: 0 0 1.2rem;
-    color: rgba(62, 59, 54, 0.76);
-    font-size: 0.88rem;
-    line-height: 1.8;
-}
-
-.room--category .text-link {
-    margin-top: auto;
-    padding-top: 0.25rem;
-}
-
-/* Tablet */
-@media (max-width: 991.98px) {
-    .rooms-grid--categories {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2.75rem 1.5rem;
-    }
-
-    .room__gallery {
-        gap: 7px;
-    }
-
-    .room--category .room__meta h2,
-    .room--category .room__meta h3 {
-        font-size: clamp(1.6rem, 3vw, 2rem);
-    }
-}
-
-/* Mobile */
-@media (max-width: 575.98px) {
-    .rooms-grid--categories {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2.75rem;
-    }
-
-    .room__gallery {
-        gap: 6px;
-    }
-
-    .room__image {
-        aspect-ratio: 4 / 3;
-    }
-
-    .room__gallery--3 .room__image:first-child {
-        aspect-ratio: 16 / 9;
-    }
-
-    .room--category .room__meta {
-        padding-top: 1.2rem;
-        margin-top: 1rem;
-    }
-
-    .room--category .room__meta h2,
-    .room--category .room__meta h3 {
-        font-size: 1.8rem;
-    }
-
-    .room__description {
-        max-width: 100%;
-    }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .room__image img {
-        transition: none;
-    }
-
-    .room--category:hover .room__image img {
-        transform: none;
-    }
-}
-
-
 
 
 /* ==========================================
@@ -2470,8 +2278,7 @@ body {
 
 /* Reset card layout */
 .home-room-category .home-room-card,
-.home-room-category .home-room-card.room--tall,
-.home-room-category .home-room-card.room--wide {
+.home-room-category .home-room-card.room--tall {
     grid-column: auto;
     width: 100%;
     min-width: 0;
