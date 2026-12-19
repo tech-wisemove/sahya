@@ -152,6 +152,7 @@
     (function () {
       // Apps Script web-app URL is read from ../js/config.js
       var SCRIPT_URL = (window.SAHYA_CONFIG && window.SAHYA_CONFIG.scriptUrl) || "";
+      var PHONE_PATTERN = /^[0-9+\-\s()]{7,20}$/;
 
       var form = document.getElementById("enquiry-form");
       var note = document.getElementById("form-note");
@@ -164,21 +165,37 @@
         note.textContent = message;
       }
 
+      function isAppsScriptUrl(url) {
+        return (
+          /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url) &&
+          url.indexOf("REPLACE_WITH_") === -1
+        );
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (submitBtn.disabled) return;
+
         note.hidden = true;
 
-        // Bot trap
+        // Bot trap — do not send honeypot as enquiry data
         if (form.website.value) return;
 
         var name = form.name.value.trim();
         var email = form.email.value.trim();
+        var phone = form.phone.value.trim();
+
         if (!name || !email || !form.email.checkValidity()) {
           showNote("Failed to send: please enter your name and a valid email address.", "error");
           return;
         }
 
-        if (!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)) {
+        if (!phone || !PHONE_PATTERN.test(phone) || !form.phone.checkValidity()) {
+          showNote("Failed to send: please enter a valid contact number.", "error");
+          return;
+        }
+
+        if (!isAppsScriptUrl(SCRIPT_URL)) {
           showNote("Failed to send: enquiry service is not configured yet. Please try again later.", "error");
           return;
         }
@@ -186,7 +203,7 @@
         var payload = {
           name: name,
           email: email,
-          phone: form.phone.value.trim(),
+          phone: phone,
           arrival: form.arrival.value,
           guests: form.guests.value,
           message: form.message.value.trim()
