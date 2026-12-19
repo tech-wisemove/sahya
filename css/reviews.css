@@ -61,6 +61,14 @@
   gap: 1.35rem;
 }
 
+.review-form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .review-form__field {
   display: flex;
   flex-direction: column;

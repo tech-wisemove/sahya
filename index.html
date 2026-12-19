@@ -487,6 +487,12 @@
                   required></textarea>
               </div>
 
+              <!-- Honeypot: hidden from humans, bots tend to fill it. Never saved. -->
+              <div class="review-form__honeypot" aria-hidden="true">
+                <label for="review-website">Website</label>
+                <input id="review-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
               <button class="button review-form__submit" type="submit" id="review-submit">
                 Submit Review <span aria-hidden="true">→</span>
               </button>
@@ -608,7 +614,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
-  <script src="js/reviews.js"></script>
+  <script type="module" src="js/reviews.js"></script>
 </body>
 
 </html>
