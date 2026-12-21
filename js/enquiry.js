@@ -6,6 +6,11 @@
 // back to a native submit/page reload, and the user gets a clear error.
 
 const FIRESTORE_URL = "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Google Apps Script web app (google-apps-script/Code.gs) that adds each enquiry
+// to the Google Sheet and emails a notification. Paste the deployed /exec URL
+// here; leave empty to skip.
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby_9Fh5QL1c2ZHDXfjQHQFLCnceNFf_49M1qpykYYLTyG6NMhcoAJGzbZkEbCrIh2i7pg/exec";
 const FIREBASE_LOAD_TIMEOUT_MS = 30000;
 const PHONE_PATTERN = /^[0-9+\-\s()]{7,20}$/;
 const MAX_GUESTS = 50;
@@ -43,6 +48,25 @@ const firebaseReady = withTimeout(
 // Mark the rejection as handled so it is not reported as an uncaught error;
 // it is still re-thrown wherever firebaseReady is awaited.
 firebaseReady.catch((err) => console.error("Enquiry form: Firebase failed to load:", err));
+
+// Fire-and-forget copy to the Google Sheet + email notification. Firestore is
+// the record of truth, so a failure here never affects what the guest sees.
+// text/plain + no-cors keeps it a "simple" request (no CORS preflight, which
+// Apps Script does not answer); keepalive lets it finish if the page closes.
+function notifySheet(payload) {
+  if (!SHEET_WEBHOOK_URL) return;
+  try {
+    fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch((err) => console.error("Enquiry sheet/email notify failed:", err));
+  } catch (err) {
+    console.error("Enquiry sheet/email notify failed:", err);
+  }
+}
 
 // "YYYY-MM-DD" → { valid, date }. Empty is valid (optional). Rejects partly-typed
 // input (badInput), malformed strings and impossible dates such as 2026-02-31.
@@ -167,6 +191,14 @@ if (form) {
 
     try {
       await fb.addDoc(fb.collection(fb.db, "enquiries"), enquiry);
+      notifySheet({
+        name,
+        email,
+        contactNumber,
+        arrival: fields.arrival.value.trim(),
+        guests: guests.guests !== null ? guests.guests : "",
+        message: enquiry.message
+      });
       showNote("Thank you, " + name + "! Your enquiry has been sent. We'll get back to you soon.", "success");
       form.reset();
     } catch (err) {
